@@ -1,0 +1,8 @@
+- id: secretguard
+  name: SecretGuard
+  description: Detect hardcoded secrets using regex and Shannon entropy
+  entry: secretguard
+  args: ["scan", "--format", "plain"]
+  language: python
+  types: [text]
+  stages: [pre-commit]

@@ -122,14 +122,34 @@ This installs a `pre-commit` hook that runs SecretGuard on every commit. Commits
 
 ## CI/CD integration
 
-### GitHub Actions (included)
-
-The `.github/workflows/secretguard.yml` workflow runs on every push and PR.
-
-### Other CI systems
+### Local / pre-commit (recommended, no CI needed)
 
 ```bash
-python3 -m secretguard scan . --format plain
+secretguard init              # runs on every git commit
+make scan                     # or: secretguard scan . --format plain
+```
+
+### pre-commit.com framework
+
+If you use [pre-commit](https://pre-commit.com/), add to your `.pre-commit-config.yaml`:
+
+```yaml
+- repo: https://github.com/ArnoldZamoratec/secretguard
+  rev: v2.0.0
+  hooks:
+    - id: secretguard
+```
+
+### GitHub Actions (requires billing credits)
+
+The `.github/workflows/secretguard.yml` workflow runs on every push and PR, but requires active GitHub Actions billing.
+
+### Any CI system
+
+```bash
+secretguard scan . --format plain
+secretguard scan . --format json --output results.json
+secretguard scan . --format sarif --output results.sarif
 ```
 
 ---
